@@ -77,6 +77,24 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* Transparent black line art: lines stay dark in light mode and are
+   inverted to white on the dark background. */
+.header-sketch {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .header-sketch {
+  filter: invert(1);
+}
+
 .site-title {
   font-size: 1.6rem;
   font-weight: 600;
