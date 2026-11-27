@@ -3,6 +3,8 @@ title: "Debugging ACT and DAgger"
 draft: false
 date: 2026-08-21T09:16:45.000Z
 description: "Getting a custom ACT policy working on a low-cost arm, and measuring DAgger corrections under matched placements."
+preview_video: "dagger-recovery.mp4"
+preview_poster: "dagger-recovery.jpg"
 ---
 
 *Code: [omx-act](https://github.com/RevanthGundala/omx-act) (policy & evaluation) · [omx-training](https://github.com/RevanthGundala/omx-training) (DAgger & robot control)*

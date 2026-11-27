@@ -5,9 +5,21 @@
   {{ range $posts }}
   <article class="post-item">
     <a href="{{ .Permalink }}">
-      <h2>{{ .Title }}</h2>
-      <p class="post-desc">{{ .Description | default .Summary }}</p>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      {{ $page := . }}
+      {{ with .Params.preview_video }}
+      {{ $video := $page.Resources.GetMatch . }}
+      {{ $poster := $page.Resources.GetMatch ($page.Params.preview_poster | default "") }}
+      {{ with $video }}
+      <video class="post-preview" autoplay muted loop playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }}>
+        <source src="{{ .RelPermalink }}" type="video/mp4">
+      </video>
+      {{ end }}
+      {{ end }}
+      <div class="post-text">
+        <h2>{{ .Title }}</h2>
+        <p class="post-desc">{{ .Description | default .Summary }}</p>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      </div>
     </a>
   </article>
   {{ end }}

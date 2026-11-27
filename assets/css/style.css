@@ -162,6 +162,29 @@ a:hover {
   margin-bottom: 0.5rem;
 }
 
+.post-item a:has(.post-preview) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.post-preview {
+  flex: 0 0 220px;
+  width: 220px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--border);
+}
+
+@media (max-width: 600px) {
+  .post-item a:has(.post-preview) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .post-preview { flex-basis: auto; width: 100%; }
+}
+
 .post-cover {
   max-width: 240px;
   border-radius: 8px;

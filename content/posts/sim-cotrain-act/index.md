@@ -3,6 +3,8 @@ title: "Sim-and-Real Co-Training"
 draft: false
 date: 2026-11-12T10:00:00.000Z
 description: "Generating 1,000 stitched demonstrations in MuJoCo and measuring across six seeds whether co-training improves a real ACT policy."
+preview_video: "sim-stitched-demo.mp4"
+preview_poster: "sim-stitched-demo.jpg"
 ---
 
 *Code: [omx-act](https://github.com/RevanthGundala/omx-act) (policy & evaluation) · [omx-training](https://github.com/RevanthGundala/omx-training) (robot control)*
