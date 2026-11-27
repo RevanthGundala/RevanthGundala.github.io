@@ -2,7 +2,6 @@
 <html lang="{{ .Site.LanguageCode | default "en" }}" class="no-js">
 <head>
   {{- partial "head.html" . -}}
-  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
 </head>
 <body>
   <div class="container">
@@ -16,6 +15,12 @@
     // Theme toggle
     const html = document.documentElement;
     const toggle = document.getElementById('theme-toggle');
+    const stored = localStorage.getItem('theme');
+    if (stored) {
+      html.setAttribute('data-theme', stored);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      html.setAttribute('data-theme', 'dark');
+    }
     toggle?.addEventListener('click', () => {
       const current = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', current);
