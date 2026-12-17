@@ -1,0 +1,47 @@
+{{- $unused := .Inner -}}
+{{- $tabs := .Store.Get "tabs" -}}
+{{- if $tabs -}}
+<figure class="videotabs imgtabs" data-imgtabs>
+  <div class="videotabs-bar" role="tablist">
+    {{- range $i, $t := $tabs }}
+    <button type="button" role="tab" class="videotabs-tab{{ if eq $i 0 }} is-active{{ end }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-index="{{ $i }}">{{ $t.title }}</button>
+    {{- end }}
+  </div>
+  <select class="videotabs-select" aria-label="Choose a data source">
+    {{- range $i, $t := $tabs }}
+    <option value="{{ $i }}">{{ $t.title }}</option>
+    {{- end }}
+  </select>
+  {{- range $i, $t := $tabs }}
+  <div class="imgtabs-panel" data-index="{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+    {{- range $src := split $t.srcs " " }}
+    <img src="{{ $src }}" alt="{{ $t.alt }}">
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- range $i, $t := $tabs }}
+  <figcaption class="videotabs-caption"{{ if ne $i 0 }} hidden{{ end }} data-index="{{ $i }}">{{ $t.caption | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var tabs = root.querySelectorAll(".videotabs-tab");
+  var panels = root.querySelectorAll(".imgtabs-panel");
+  var captions = root.querySelectorAll(".videotabs-caption");
+  var select = root.querySelector(".videotabs-select");
+  function show(index) {
+    tabs.forEach(function (t, i) {
+      var on = i === index;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (p, i) { p.hidden = i !== index; });
+    captions.forEach(function (c, i) { c.hidden = i !== index; });
+    select.value = String(index);
+  }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); }); });
+  select.addEventListener("change", function () { show(parseInt(select.value, 10)); });
+})();
+</script>
+{{- end -}}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="100%" role="img" aria-label="Success on 28 unseen simulation episodes across model iterations: unmodified Qwen3.5-9B scored 0 of 28 (0.0%), Old model 5 of 28 (17.9%), v1 7 of 28 (25.0%), v2 10 of 28 (35.7%), v3 11 of 28 legacy and 9 of 28 physical faults, and v4 19 of 28 legacy and 22 of 28 (78.6%) physical faults">
+  <style>
+    .t { font-family: inherit; fill: var(--text); font-size: 16px; }
+    .m { font-family: inherit; fill: var(--text-muted); font-size: 13px; }
+    .grid { stroke: var(--border); stroke-width: 1; }
+    .bar-base { fill: var(--text-muted); opacity: 0.45; }
+    .bar-mid { fill: var(--text-muted); opacity: 0.72; }
+    .bar-v4 { fill: var(--accent); }
+    .bar-v4-soft { fill: var(--accent); opacity: 0.55; }
+    .score-v4 { font-family: inherit; fill: var(--accent); font-size: 14px; font-weight: 600; }
+    .score-neu { font-family: inherit; fill: var(--text-muted); font-size: 14px; font-weight: 600; }
+  </style>
+
+  <!-- x(p) = 230 + 4.4 * p ; 0%=230, 25%=340, 50%=450, 75%=560, 100%=670 -->
+  <g class="grid">
+    <line x1="230" y1="20" x2="230" y2="394"/>
+    <line x1="340" y1="20" x2="340" y2="394"/>
+    <line x1="450" y1="20" x2="450" y2="394"/>
+    <line x1="560" y1="20" x2="560" y2="394"/>
+    <line x1="670" y1="20" x2="670" y2="394"/>
+  </g>
+
+  <!-- Row 1: Base Qwen3.5-9B (physical faults) 0/28 = 0.0% -->
+  <text class="t" x="0" y="48">Base Qwen3.5-9B</text>
+  <text class="m" x="0" y="65" style="font-size:12px;">physical faults, unmodified</text>
+  <circle cx="230" cy="48" r="5" fill="var(--text-muted)"/>
+  <text class="score-neu" x="244" y="53">0/28 (0.0%)</text>
+
+  <!-- Row 2: Old model (Stage-1b) 5/28 = 17.9% -> w = 78.6 -->
+  <text class="t" x="0" y="100">Initial fixed-task SFT</text>
+  <text class="m" x="0" y="117" style="font-size:12px;">12 practice tasks, legacy faults</text>
+  <rect class="bar-mid" x="230" y="88" width="78.6" height="18" rx="3"/>
+  <text class="score-neu" x="318" y="102">5/28 (17.9%)</text>
+
+  <!-- Row 3: v1 7/28 = 25.0% -> w = 110 -->
+  <text class="t" x="0" y="152">v1 · general task mix</text>
+  <text class="m" x="0" y="169" style="font-size:12px;">+ visual thoughts, legacy faults</text>
+  <rect class="bar-mid" x="230" y="140" width="110" height="18" rx="3"/>
+  <text class="score-neu" x="349" y="154">7/28 (25.0%)</text>
+
+  <!-- Row 4: v2 10/28 = 35.7% -> w = 157.1 -->
+  <text class="t" x="0" y="204">v2 · drop wrong clicks</text>
+  <text class="m" x="0" y="221" style="font-size:12px;">mask click errors, lr 3e-5</text>
+  <rect class="bar-mid" x="230" y="192" width="157.1" height="18" rx="3"/>
+  <text class="score-neu" x="396" y="206">10/28 (35.7%)</text>
+
+  <!-- Row 5: v3 11/28 = 39.3% legacy (172.9) / 9/28 = 32.1% physical (141.4) -->
+  <text class="t" x="0" y="256">v3 · live verify crop</text>
+  <text class="m" x="0" y="273" style="font-size:12px;">legacy 11/28 · physical 9/28</text>
+  <rect class="bar-base" x="230" y="241" width="172.9" height="11" rx="2"/>
+  <rect class="bar-mid" x="230" y="254" width="141.4" height="11" rx="2"/>
+  <text class="score-neu" x="412" y="258">9–11/28 (32–39%)</text>
+
+  <line class="grid" x1="0" y1="289" x2="755" y2="289"/>
+
+  <!-- Row 6: v4 legacy 19/28 = 67.9% -> w = 298.6 -->
+  <text class="t" x="0" y="320">v4 · teacher audit</text>
+  <text class="m" x="0" y="337" style="font-size:12px;">evaluated under legacy faults</text>
+  <rect class="bar-v4-soft" x="230" y="308" width="298.6" height="18" rx="3"/>
+  <text class="score-v4" x="538" y="322">19/28 (67.9%)</text>
+
+  <!-- Row 7: v4 physical 22/28 = 78.6% -> w = 345.7 -->
+  <text class="t" x="0" y="368" style="font-weight:600;">v4 · physical faults</text>
+  <text class="m" x="0" y="385" style="font-size:12px;">matched camera contract (p = 4.8e-7)</text>
+  <rect class="bar-v4" x="230" y="356" width="345.7" height="18" rx="3"/>
+  <text class="score-v4" x="585" y="370">22/28 (78.6%)</text>
+
+  <g class="m" text-anchor="middle">
+    <text x="230" y="422">0%</text>
+    <text x="340" y="422">25%</text>
+    <text x="450" y="422">50%</text>
+    <text x="560" y="422">75%</text>
+    <text x="670" y="422">100%</text>
+  </g>
+</svg>

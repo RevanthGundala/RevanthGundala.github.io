@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="100%" role="img" aria-label="Live success on 20 new placements: three co-trained ACT seeds scored 17, 15 and 17 of 20, real-only policies scored 11, 12 and 7 of 20 for seeds 1001, 1002 and 1003">
+  <style>
+    .t { font-family: inherit; fill: var(--text); font-size: 16.5px; }
+    .m { font-family: inherit; fill: var(--text-muted); font-size: 13.5px; }
+    .grid { stroke: var(--border); stroke-width: 1; }
+    .ci { stroke-width: 3; stroke-linecap: round; }
+    .link { stroke: var(--border); stroke-width: 2.2; }
+    .base { stroke: var(--text-muted); fill: var(--text-muted); }
+    .cot { stroke: var(--accent); fill: var(--accent); }
+    .dot { stroke: var(--bg); stroke-width: 2.5; }
+    .scorepos { font-family: inherit; fill: var(--accent); font-size: 13.5px; font-weight: 600; }
+    .scoreneu { font-family: inherit; fill: var(--text-muted); font-size: 13.5px; font-weight: 600; }
+  </style>
+
+  <!-- gridlines: x(p) = 210 + 4.8 * p ; x(k of 20) = 210 + 24 * k -->
+  <g class="grid">
+    <line x1="210" y1="26" x2="210" y2="340"/>
+    <line x1="330" y1="26" x2="330" y2="340"/>
+    <line x1="450" y1="26" x2="450" y2="340"/>
+    <line x1="570" y1="26" x2="570" y2="340"/>
+    <line x1="690" y1="26" x2="690" y2="340"/>
+  </g>
+
+  <!-- Per-run rows -->
+  <text class="t" x="0" y="70">Co-trained, seed 1001</text>
+  <circle class="dot cot" cx="618" cy="65" r="7.5"/>
+  <text class="scorepos" x="640" y="70">17/20</text>
+
+  <text class="t" x="0" y="114">Co-trained, seed 1002</text>
+  <circle class="dot cot" cx="570" cy="109" r="7.5"/>
+  <text class="scorepos" x="592" y="114">15/20</text>
+
+  <text class="t" x="0" y="158">Co-trained, seed 1003</text>
+  <circle class="dot cot" cx="618" cy="153" r="7.5"/>
+  <text class="scorepos" x="640" y="158">17/20</text>
+
+  <text class="t" x="0" y="209">Real-only, seed 1001</text>
+  <circle class="dot base" cx="474" cy="204" r="7.5"/>
+  <text class="scoreneu" x="496" y="209">11/20</text>
+
+  <text class="t" x="0" y="260">Real-only, seed 1002</text>
+  <circle class="dot base" cx="498" cy="255" r="7.5"/>
+  <text class="scoreneu" x="520" y="260">12/20</text>
+
+  <text class="t" x="0" y="311">Real-only, seed 1003</text>
+  <circle class="dot base" cx="378" cy="306" r="7.5"/>
+  <text class="scoreneu" x="400" y="311">7/20</text>
+
+  <g class="m" text-anchor="middle">
+    <text x="210" y="366">0%</text>
+    <text x="330" y="366">25%</text>
+    <text x="450" y="366">50%</text>
+    <text x="570" y="366">75%</text>
+    <text x="690" y="366">100%</text>
+  </g>
+</svg>

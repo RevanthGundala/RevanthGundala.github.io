@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="100%" role="img" aria-label="Per-task success on the 7 unseen simulation tasks (4 episodes each): the base Qwen3.5-9B scored 0 of 4 on every task; the fine-tuned model scored 3/4 on placing on a pad, 4/4 on moving left and right, 3/4 on moving behind and toppling a bottle, 2/4 on the clutter pick, and 3/4 on the mid-carry slip">
+  <style>
+    .t { font-family: inherit; fill: var(--text); font-size: 14.5px; }
+    .m { font-family: inherit; fill: var(--text-muted); font-size: 12.5px; }
+    .grid { stroke: var(--border); stroke-width: 1; }
+    .v4 { fill: var(--accent); }
+    .base { fill: var(--text-muted); }
+    .lbl-v4 { font-family: inherit; fill: var(--accent); font-size: 12.5px; font-weight: 600; }
+  </style>
+
+  <!-- Legend -->
+  <circle class="base" cx="250" cy="18" r="4"/>
+  <text class="m" x="260" y="22">Base Qwen3.5-9B (0/28)</text>
+  <rect class="v4" x="430" y="12" width="12" height="12" rx="2"/>
+  <text class="m" x="448" y="22">Fine-tuned (22/28)</text>
+
+  <!-- Gridlines: x(k of 4) = 250 + 100 * k ; 0=250, 1=350, 2=450, 3=550, 4=650 -->
+  <g class="grid">
+    <line x1="250" y1="38" x2="250" y2="322"/>
+    <line x1="350" y1="38" x2="350" y2="322"/>
+    <line x1="450" y1="38" x2="450" y2="322"/>
+    <line x1="550" y1="38" x2="550" y2="322"/>
+    <line x1="650" y1="38" x2="650" y2="322"/>
+  </g>
+
+  <!-- H1: Place on pad | base 0, v3 2, v4 3 -->
+  <text class="t" x="0" y="64">Place on pad</text>
+  <circle class="base" cx="250" cy="59" r="3.5"/>
+  <rect class="v4" x="250" y="60" width="300" height="12" rx="2"/>
+  <text class="lbl-v4" x="558" y="70">3/4</text>
+
+  <!-- H2: Left of pad (+y) | base 0, v3 0, v4 4 -->
+  <text class="t" x="0" y="104">Move left (+y)</text>
+  <circle class="base" cx="250" cy="99" r="3.5"/>
+  <rect class="v4" x="250" y="100" width="400" height="12" rx="2"/>
+  <text class="lbl-v4" x="658" y="110">4/4</text>
+
+  <!-- H3: Right of pad (-y) | base 0, v3 0, v4 4 -->
+  <text class="t" x="0" y="144">Move right (-y)</text>
+  <circle class="base" cx="250" cy="139" r="3.5"/>
+  <rect class="v4" x="250" y="140" width="400" height="12" rx="2"/>
+  <text class="lbl-v4" x="658" y="150">4/4</text>
+
+  <!-- H4: Behind pad (+x) | base 0, v3 0, v4 3 -->
+  <text class="t" x="0" y="184">Move behind (+x)</text>
+  <circle class="base" cx="250" cy="179" r="3.5"/>
+  <rect class="v4" x="250" y="180" width="300" height="12" rx="2"/>
+  <text class="lbl-v4" x="558" y="190">3/4</text>
+
+  <!-- H5: Topple bottle | base 0, v3 2, v4 3 -->
+  <text class="t" x="0" y="224">Topple bottle</text>
+  <circle class="base" cx="250" cy="219" r="3.5"/>
+  <rect class="v4" x="250" y="220" width="300" height="12" rx="2"/>
+  <text class="lbl-v4" x="558" y="230">3/4</text>
+
+  <!-- H6: Clutter scene | base 0, v3 2, v4 2 -->
+  <text class="t" x="0" y="264">Clutter pick</text>
+  <circle class="base" cx="250" cy="259" r="3.5"/>
+  <rect class="v4" x="250" y="260" width="200" height="12" rx="2"/>
+  <text class="lbl-v4" x="458" y="270">2/4</text>
+
+  <!-- H7: Slip recovery | base 0, v3 3, v4 3 -->
+  <text class="t" x="0" y="304">Mid-carry slip</text>
+  <circle class="base" cx="250" cy="299" r="3.5"/>
+  <rect class="v4" x="250" y="300" width="300" height="12" rx="2"/>
+  <text class="lbl-v4" x="558" y="310">3/4</text>
+
+  <g class="m" text-anchor="middle">
+    <text x="250" y="346">0/4</text>
+    <text x="350" y="346">1/4</text>
+    <text x="450" y="346">2/4</text>
+    <text x="550" y="346">3/4</text>
+    <text x="650" y="346">4/4</text>
+  </g>
+</svg>

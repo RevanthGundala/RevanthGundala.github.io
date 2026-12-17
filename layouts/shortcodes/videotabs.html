@@ -1,0 +1,48 @@
+{{- $unused := .Inner -}}
+{{- $tabs := .Store.Get "tabs" -}}
+{{- if $tabs -}}
+{{- $first := index $tabs 0 -}}
+<figure class="videotabs" data-videotabs>
+  <div class="videotabs-bar" role="tablist">
+    {{- range $i, $t := $tabs }}
+    <button type="button" role="tab" class="videotabs-tab{{ if eq $i 0 }} is-active{{ end }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-index="{{ $i }}" data-src="{{ $t.src }}" data-poster="{{ $t.poster }}">{{ $t.title }}</button>
+    {{- end }}
+  </div>
+  <select class="videotabs-select" aria-label="Choose a task">
+    {{- range $i, $t := $tabs }}
+    <option value="{{ $i }}">{{ $t.title }}</option>
+    {{- end }}
+  </select>
+  <video controls playsinline preload="metadata"{{ with $first.poster }} poster="{{ . }}"{{ end }} src="{{ $first.src }}">
+    Your browser does not support embedded video.
+  </video>
+  {{- range $i, $t := $tabs }}
+  <figcaption class="videotabs-caption"{{ if ne $i 0 }} hidden{{ end }} data-index="{{ $i }}">{{ $t.caption | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var video = root.querySelector("video");
+  var tabs = root.querySelectorAll(".videotabs-tab");
+  var captions = root.querySelectorAll(".videotabs-caption");
+  var select = root.querySelector(".videotabs-select");
+  function show(index) {
+    var tab = tabs[index];
+    tabs.forEach(function (t, i) {
+      var on = i === index;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    captions.forEach(function (c, i) { c.hidden = i !== index; });
+    select.value = String(index);
+    video.pause();
+    video.poster = tab.dataset.poster || "";
+    video.src = tab.dataset.src;
+    video.load();
+  }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); }); });
+  select.addEventListener("change", function () { show(parseInt(select.value, 10)); });
+})();
+</script>
+{{- end -}}

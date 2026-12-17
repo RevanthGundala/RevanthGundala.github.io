@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="100%" role="img" aria-label="Public benchmark scores before and after fine-tuning. Pointing, 377 questions: 49.3% base, 51.5% fine-tuned. BLINK spatial relations, 143 questions: 88.1% base, 80.4% fine-tuned. BLINK relative depth, 124 questions: 89.5% base, 83.9% fine-tuned. MMStar, 200 questions: 66.5% base, 65.5% fine-tuned.">
+  <style>
+    .t { font-family: inherit; fill: var(--text); font-size: 15.5px; }
+    .m { font-family: inherit; fill: var(--text-muted); font-size: 12px; }
+    .grid { stroke: var(--border); stroke-width: 1; }
+    .v4 { fill: var(--accent); }
+    .base { fill: var(--text-muted); opacity: 0.55; }
+    .score-v4 { font-family: inherit; fill: var(--accent); font-size: 14px; font-weight: 600; }
+    .score-neu { font-family: inherit; fill: var(--text-muted); font-size: 14px; font-weight: 600; }
+  </style>
+
+  <!-- x(p) = 240 + 4.2 * p ; 0%=240, 25%=345, 50%=450, 75%=555, 100%=660 -->
+  <g class="grid">
+    <line x1="240" y1="40" x2="240" y2="388"/>
+    <line x1="345" y1="40" x2="345" y2="388"/>
+    <line x1="450" y1="40" x2="450" y2="388"/>
+    <line x1="555" y1="40" x2="555" y2="388"/>
+    <line x1="660" y1="40" x2="660" y2="388"/>
+  </g>
+
+  <!-- Legend -->
+  <rect class="base" x="240" y="8" width="14" height="14" rx="2"/>
+  <text class="m" x="260" y="20" style="font-size:13px;">Qwen3.5-9B</text>
+  <rect class="v4" x="370" y="8" width="14" height="14" rx="2"/>
+  <text class="m" x="390" y="20" style="font-size:13px;">Fine-tuned</text>
+
+  <!-- Pointing -->
+  <text class="t" x="0" y="64" style="font-weight:600;">Pointing</text>
+  <text class="m" x="0" y="82">377 questions</text>
+  <rect class="base" x="240" y="50" width="207.1" height="20" rx="3"/>
+  <text class="score-neu" x="455" y="65">49.3%</text>
+  <rect class="v4" x="240" y="76" width="216.3" height="20" rx="3"/>
+  <text class="score-v4" x="464" y="91">51.5%</text>
+
+  <!-- BLINK spatial relations -->
+  <text class="t" x="0" y="150" style="font-weight:600;">BLINK spatial relations</text>
+  <text class="m" x="0" y="168">143 questions</text>
+  <rect class="base" x="240" y="136" width="370" height="20" rx="3"/>
+  <text class="score-neu" x="618" y="151">88.1%</text>
+  <rect class="v4" x="240" y="162" width="337.7" height="20" rx="3"/>
+  <text class="score-v4" x="585" y="177">80.4%</text>
+
+  <!-- BLINK relative depth -->
+  <text class="t" x="0" y="236" style="font-weight:600;">BLINK relative depth</text>
+  <text class="m" x="0" y="254">124 questions</text>
+  <rect class="base" x="240" y="222" width="375.9" height="20" rx="3"/>
+  <text class="score-neu" x="623" y="237">89.5%</text>
+  <rect class="v4" x="240" y="248" width="352.3" height="20" rx="3"/>
+  <text class="score-v4" x="600" y="263">83.9%</text>
+
+  <!-- MMStar -->
+  <text class="t" x="0" y="322" style="font-weight:600;">MMStar</text>
+  <text class="m" x="0" y="340">200 questions</text>
+  <rect class="base" x="240" y="308" width="279.3" height="20" rx="3"/>
+  <text class="score-neu" x="527" y="323">66.5%</text>
+  <rect class="v4" x="240" y="334" width="275.1" height="20" rx="3"/>
+  <text class="score-v4" x="523" y="349">65.5%</text>
+
+  <!-- Axis labels -->
+  <g class="m" text-anchor="middle">
+    <text x="240" y="408">0%</text>
+    <text x="345" y="408">25%</text>
+    <text x="450" y="408">50%</text>
+    <text x="555" y="408">75%</text>
+    <text x="660" y="408">100%</text>
+  </g>
+</svg>

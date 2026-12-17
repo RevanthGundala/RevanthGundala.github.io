@@ -2,12 +2,14 @@
 title: "Sim-and-Real Co-Training"
 draft: false
 date: 2026-11-12T10:00:00.000Z
-description: "Generating 1,000 stitched demonstrations in MuJoCo and measuring across six seeds whether co-training improves a real ACT policy."
+description: "Generating 1,000 stitched demonstrations in MuJoCo, measuring across six seeds whether co-training improves a real ACT policy, then re-running with a more stable recipe."
 preview_video: "sim-stitched-demo.mp4"
 preview_poster: "sim-stitched-demo.jpg"
 ---
 
 *Code: [omx-act](https://github.com/RevanthGundala/omx-act) (policy & evaluation) · [omx-training](https://github.com/RevanthGundala/omx-training) (robot control)*
+
+*Update, December 2026: I re-ran the study with a more stable training recipe on new placements. See the [follow-up](#follow-up-a-more-stable-recipe).*
 
 Collecting new teleoperated demonstrations on a physical robot is slow. After [testing DAgger corrections](/posts/act-blog/) on a low-cost arm, I wanted to see whether demonstrations generated in a simulator could improve an ACT policy instead.
 
@@ -114,11 +116,23 @@ Recorded 30 Hz gripper telemetry showed where rollouts broke down:
 
 ### Comparing with the paper
 
-Maddukuri et al. ([arXiv:2503.24361](https://arxiv.org/abs/2503.24361)) reported a very similar gain on Franka pick-and-place (44% → 58–67%). The difference is in evaluation: their paper trained a single seed and took the best of three checkpoints on the test set, which masks step-to-step noise. Evaluating a single fixed checkpoint across multiple seeds exposed the 1-in-6 collapse that wiped out statistical confidence.
+Maddukuri et al. ([arXiv:2503.24361](https://arxiv.org/abs/2503.24361)) reported a very similar gain on Franka CounterToSink pick-and-place (44% real-only → 58–72% with simulation data, depending on the simulation data used). The difference is in evaluation: they evaluated three equally spaced checkpoints and reported the highest success rate. The paper doesn't say how many independent training runs or seeds sit behind each number, and it reports no variance or confidence intervals. Picking the best of three checkpoints on the evaluation rollouts can hide step-to-step noise, and without repeated runs it is unclear how much the reported gain would vary on retraining. Evaluating a single fixed checkpoint across multiple seeds exposed the 1-in-6 collapse that wiped out statistical confidence.
+
+
+## Follow-up: a more stable recipe
+
+The six-seed study ended on a noisy training recipe, so I changed several things at once and ran the comparison again. This is one bundle of changes, not an ablation, so it can't say which change mattered.
+
+- **Simulated data.** I regenerated the 1,000 episodes with renders closer to the real cameras (dark arm colour, soft shadows, real table and room backgrounds, wrist lens distortion), and added episodes with small off-path recoveries and bottles closer than 22 cm to the base.
+- **Training.** 90% of sampled frames came from simulation instead of 50%, with batch size 32 instead of 8, a cosine learning-rate decay, no dropout and an exponential moving average of the weights (the evaluated policy uses the averaged weights). I also added a Deep CORAL loss, which penalizes the difference between the average and spread of image features from real and simulated frames, to push the model toward features that look the same for both and so reduce its reliance on telltale simulator rendering.
+
+{{< svgfig src="v2-fresh20-results.svg" caption="Live success on the same 20 new placements. Blue: co-trained policies from three training seeds. Grey: real-only policies." >}}
+
+All three co-trained seeds beat real-only training: 17, 15 and 17 of 20 (mean 81.7%) against 11, 12 and 7 of 20 for real-only seeds 1001, 1002 and 1003. None collapsed, unlike the one co-trained run that fell to 4/20 in the six-seed study. Two placements, the farthest bottles at about 40 cm from the base, were missed by every policy.
 
 
 ## Conclusion
 
 Two things stood out. First, simulation worked well for generating demonstrations, but scoring policies in simulation couldn't predict which ones would transfer to hardware. Simulation has forgiving contacts and exact object boundaries, whereas real 2D cameras easily misjudge distance and tip the bottle over. Second, training noise easily masquerades as policy failure: one run collapsed to 20% despite having the lowest training loss, while identical runs reached 80%. Evaluating a single seed or checkpoint makes it easy to draw the wrong conclusion.
 
-Building on this means improving training stability. Training longer didn't help—without decaying the learning rate, the model bounced around instead of settling. Averaging weights over time and using larger batches gives the stability needed before tackling harder manipulation tasks.
+Training longer didn't help on its own—without decaying the learning rate, the model bounced around instead of settling. In the follow-up I added a decaying learning rate, weight averaging, larger batches and a heavier simulation mix, and three co-trained runs all scored 15–17 of 20 with no collapse, against 7–12 of 20 for the three real-only runs.
