@@ -3,7 +3,11 @@ title: "Teaching a Vision-Language Model to Control a Robot Arm Through Python"
 draft: false
 date: 2026-12-15T17:00:00.000Z
 description: "Fine-tuning Qwen3.5-9B on simulated Python control traces raised unseen manipulation success from 0/28 to 22/28 in simulation and from 0/15 to 11/15 across five unseen everyday objects on the real arm."
+preview_video: "paired-h1-battery.mp4"
+preview_poster: "paired-h1-battery.jpg"
 ---
+
+*Code: [halo (`omx_vlm/`)](https://github.com/RevanthGundala/halo/tree/sim-faults-v1/omx_vlm) (teacher, data builder, training & evaluation) · [omx-training](https://github.com/RevanthGundala/omx-training) (robot control)*
 
 In [my last post](/posts/sim-cotrain-act/), I co-trained ACT on MuJoCo sim data and reached 82% success on a single task: picking up one pill bottle and setting it on a woven hot pad. But ACT only does the task it was trained on, and every new task needs new demonstrations. With recent advances in agentic manipulation policies, I wanted to see whether a vision-language model (VLM) could control the robot arm directly instead.
 
